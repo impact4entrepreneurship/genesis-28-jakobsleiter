@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genesis 28 – Die Jakobsleiter · Zusammenfassung (Yuval Lapide, Teil 10)</title>
+
+<!-- Schriften: Playfair Display (Serif, Überschriften) + Inter (Sans, Text) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --farbe-hintergrund: #F2ECE4;
+    --farbe-karte:       #FFFFFF;
+    --farbe-dunkel:      #26201B;
+    --farbe-akzent:      #A07D52;
+    --farbe-text:        #26201B;
+    --farbe-text-grau:   #6B6259;
+
+    --schrift-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --schrift-sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    --radius:   18px;
+    --schatten: 0 10px 30px rgba(38, 32, 27, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--farbe-hintergrund);
+    color: var(--farbe-text);
+    font-family: var(--schrift-sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    padding: 64px 40px;
+  }
+
+  .seite { max-width: 1100px; margin: 0 auto; }
+
+  .label {
+    font-family: var(--schrift-sans);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--farbe-text-grau);
+    margin-bottom: 28px;
+  }
+
+  .ueberschrift {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+  .ueberschrift::before {
+    content: "";
+    width: 6px;
+    align-self: stretch;
+    min-height: 56px;
+    background: var(--farbe-akzent);
+    border-radius: 3px;
+  }
+  .ueberschrift h1 {
+    font-family: var(--schrift-serif);
+    font-weight: 800;
+    font-size: 52px;
+    line-height: 1.08;
+    color: var(--farbe-dunkel);
+  }
+
+  /* ---------- Meta-Leiste ---------- */
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    padding: 20px 28px;
+    background: var(--farbe-karte);
+    border-radius: var(--radius);
+    box-shadow: var(--schatten);
+    margin-bottom: 48px;
+  }
+  .meta-item { font-size: 15px; color: var(--farbe-text-grau); }
+  .meta-item strong { color: var(--farbe-dunkel); font-weight: 600; display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+
+  /* ---------- Abschnitts-Überschrift ---------- */
+  .abschnitt-titel {
+    font-family: var(--schrift-serif);
+    font-weight: 700;
+    font-size: 32px;
+    color: var(--farbe-dunkel);
+    margin: 64px 0 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid rgba(160, 125, 82, 0.35);
+  }
+
+  /* ---------- Intro-Karte (dunkel) ---------- */
+  .intro {
+    background: var(--farbe-dunkel);
+    color: #E7DFD4;
+    border-radius: var(--radius);
+    box-shadow: var(--schatten);
+    padding: 40px;
+    font-size: 18px;
+  }
+  .intro p + p { margin-top: 16px; }
+  .intro strong { color: #FFFFFF; }
+
+  /* ---------- Vers-Karten ---------- */
+  .vers-karte {
+    background: var(--farbe-karte);
+    border-radius: var(--radius);
+    box-shadow: var(--schatten);
+    padding: 32px 36px;
+    margin-bottom: 24px;
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .vers-nr {
+    font-family: var(--schrift-serif);
+    font-weight: 700;
+    font-size: 17px;
+    color: #FFFFFF;
+    background: var(--farbe-akzent);
+    border-radius: 12px;
+    padding: 10px 6px;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .vers-karte h3 {
+    font-family: var(--schrift-serif);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--farbe-dunkel);
+    margin-bottom: 10px;
+  }
+  .vers-karte p { color: var(--farbe-text-grau); font-size: 16px; }
+  .vers-karte p + p { margin-top: 10px; }
+  .vers-karte em { color: var(--farbe-akzent); font-style: italic; }
+
+  /* ---------- Glossar-Raster ---------- */
+  .glossar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .wort {
+    background: var(--farbe-karte);
+    border-radius: var(--radius);
+    box-shadow: var(--schatten);
+    padding: 26px 28px;
+    border-left: 5px solid var(--farbe-akzent);
+  }
+  .wort h4 {
+    font-family: var(--schrift-serif);
+    font-size: 22px;
+    color: var(--farbe-dunkel);
+    margin-bottom: 6px;
+  }
+  .wort .lesart { font-size: 14px; font-weight: 600; color: var(--farbe-akzent); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .wort p { font-size: 15px; color: var(--farbe-text-grau); }
+
+  /* ---------- Themen-Raster ---------- */
+  .themen {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .thema {
+    background: var(--farbe-karte);
+    border-radius: var(--radius);
+    box-shadow: var(--schatten);
+    padding: 30px;
+  }
+  .thema .nummer {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--farbe-akzent);
+    color: #FFFFFF;
+    font-family: var(--schrift-serif);
+    font-size: 21px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 18px;
+  }
+  .thema h3 { font-size: 20px; font-weight: 700; color: var(--farbe-dunkel); margin-bottom: 8px; }
+  .thema p { color: var(--farbe-text-grau); font-size: 15px; }
+
+  /* ---------- Reflexions-Liste ---------- */
+  .reflexion {
+    background: var(--farbe-karte);
+    border-radius: var(--radius);
+    box-shadow: var(--schatten);
+    padding: 12px 40px;
+  }
+  .reflexion li {
+    list-style: none;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(160, 125, 82, 0.2);
+    font-size: 18px;
+    color: var(--farbe-text);
+    position: relative;
+    padding-left: 40px;
+  }
+  .reflexion li:last-child { border-bottom: none; }
+  .reflexion li::before {
+    content: "?";
+    position: absolute; left: 0; top: 20px;
+    font-family: var(--schrift-serif);
+    font-weight: 700; font-size: 24px;
+    color: var(--farbe-akzent);
+  }
+
+  /* ---------- Schluss-Zitat ---------- */
+  .zitat {
+    font-family: var(--schrift-serif);
+    font-style: italic;
+    font-size: 30px;
+    line-height: 1.4;
+    color: var(--farbe-akzent);
+    text-align: center;
+    margin: 72px auto 8px;
+    max-width: 760px;
+  }
+  .zitat-quelle {
+    text-align: center;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--farbe-text-grau);
+  }
+
+  /* ---------- Video-Einbettung ---------- */
+  .video-rahmen {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    height: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--schatten);
+    margin-bottom: 48px;
+  }
+  .video-rahmen iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 0;
+  }
+
+  .fuss {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(160,125,82,0.25);
+    font-size: 13px;
+    color: var(--farbe-text-grau);
+    text-align: center;
+  }
+  .fuss a { color: var(--farbe-akzent); }
+
+  @media (max-width: 620px) {
+    body { padding: 40px 20px; }
+    .ueberschrift h1 { font-size: 36px; }
+    .vers-karte { grid-template-columns: 1fr; gap: 14px; }
+    .vers-nr { justify-self: start; padding: 8px 16px; }
+    .zitat { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+  <div class="seite">
+
+    <div class="label">Video-Zusammenfassung · Bibelstudium · Teil 10</div>
+
+    <div class="ueberschrift">
+      <h1>Genesis 28 – Das harte Ende, das zum strahlenden Neubeginn wird</h1>
+    </div>
+
+    <!-- Meta -->
+    <div class="meta">
+      <div class="meta-item"><strong>Sprecher</strong>Yuval Lapide (im Dialog mit Michael / Pinchas Eliau Deck)</div>
+      <div class="meta-item"><strong>Kapitel</strong>Genesis 28, Verse 1–22</div>
+      <div class="meta-item"><strong>Länge</strong>ca. 52 Minuten</div>
+      <div class="meta-item"><strong>Format</strong>Jüdisch-christlicher Dialog / Podcast</div>
+      <div class="meta-item"><strong>Quelle</strong>YouTube · SrHsSKERzFo</div>
+    </div>
+
+    <!-- Video -->
+    <div class="video-rahmen">
+      <iframe src="https://www.youtube-nocookie.com/embed/SrHsSKERzFo" title="Genesis 28 – Yuval Lapide, Teil 10" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+
+    <!-- Intro -->
+    <div class="intro">
+      <p>Yuval Lapide legt <strong>Genesis 28</strong> Vers für Vers aus dem hebräischen Urtext aus – live aus Israel, wo diese Geschichte spielt. Es ist die Erzählung vom <strong>Abschied Jakobs</strong> aus dem behüteten Elternhaus und seinem Aufbruch in die Fremde: ein „hartes Ende", das in Wahrheit einen <strong>strahlenden Neubeginn</strong> einleitet.</p>
+      <p>Der rote Faden: Der junge Jakob – noch der „Fersenhalter" – muss die Geborgenheit verlassen, um in einem feindlichen Land zu reifen, den Versuchungen standzuhalten und nach 20 Jahren als <strong>Israel, der Gottesstreiter</strong>, bereichert zurückzukehren. In der Spannung zwischen <strong>Exil und Heimat</strong> liegt für Lapide die Wiege des Judentums.</p>
+    </div>
+
+    <!-- Verlauf -->
+    <h2 class="abschnitt-titel">Der Weg durch das Kapitel</h2>
+
+    <div class="vers-karte">
+      <div class="vers-nr">V. 1–2</div>
+      <div>
+        <h3>Der Segen und der Auftrag zum Aufbruch</h3>
+        <p>Jizchak („der lachen wird") segnet seinen Sohn Jakob und verbietet ihm, eine Frau aus Kanaan zu nehmen. Er soll nach <em>Paddan-Aram</em> ziehen, ins Haus Betuels, und dort eine Tochter Labans heiraten.</p>
+        <p>Es geht nicht um eine bloße Heiratsregel, sondern um <em>geistige Kompatibilität und Berufungsfähigkeit</em>: Jakob soll nicht wie sein Bruder Esau mit den Menschen des Landes „paktieren", sondern seine Bestimmung als dritter Stammvater bewahren.</p>
+      </div>
+    </div>
+
+    <div class="vers-karte">
+      <div class="vers-nr">V. 3–4</div>
+      <div>
+        <h3>Die Verheißung: El Schaddai segnet und mehrt</h3>
+        <p>Gott – „El Schaddai", der <em>Gott, der mir genügt</em> – wird Jakob segnen, fruchtbar machen und zu einer „Versammlung von Völkern" werden lassen. Er empfängt den <em>Segen Abrahams</em>: den Segen, durch den „alle Völker der Erde" gesegnet werden sollen (Rückbezug auf Gen 12,3).</p>
+      </div>
+    </div>
+
+    <div class="vers-karte">
+      <div class="vers-nr">V. 5–9</div>
+      <div>
+        <h3>Jakob wird gesandt – Esau reagiert aus Trotz</h3>
+        <p>Jakob bricht auf nach Paddan-Aram. Esau sieht den Segen und heiratet aus Provokation zusätzlich <em>Machalat</em>, eine Tochter Ismaels. Wo Jakob gehorcht („höre, Israel" – auf Vater und Mutter hört), handelt Esau aus verletztem Neid genau gegen den Willen der Eltern.</p>
+      </div>
+    </div>
+
+    <div class="vers-karte">
+      <div class="vers-nr">V. 10–11</div>
+      <div>
+        <h3>Der Auszug und der „Ort"</h3>
+        <p>Jakobs eigener <em>Exodus</em>: Er verlässt Beerscheba (den „Brunnen des Schwurs", die Geborgenheit) und zieht nach Haran. Unterwegs „stößt er auf den Ort" – hebräisch <em>Makom</em>, dreimal genannt, ein Synonym für Gott: „Gott ist der Ort der Welt – nicht die Welt ein Ort für Gott." Er legt einen Stein unter sein Haupt und schläft.</p>
+      </div>
+    </div>
+
+    <div class="vers-karte">
+      <div class="vers-nr">V. 12</div>
+      <div>
+        <h3>Der Traum von der Himmelsleiter</h3>
+        <p>Jakob träumt die berühmte Leiter (hebr. <em>Sulam</em>, männlich), die auf der Erde steht und den Himmel erreicht. Die Boten Gottes steigen <em>hinauf und hinab</em> – zuerst hinauf, weil die Engel ohnehin schon bei uns sind. Lapides Kernsatz: <em>„Träume sind keine Schäume – Träume eröffnen Räume."</em></p>
+      </div>
+    </div>
+
+    <div class="vers-karte">
+      <div class="vers-nr">V. 13–15</div>
+      <div>
+        <h3>Gottes große Zusage</h3>
+        <p>Gott steht über der Leiter und verheißt: das Land, Nachkommen „wie der Staub der Erde", Ausbreitung nach allen vier Himmelsrichtungen und Segen für alle Sippen der Erde. Dazu die persönliche Zusicherung: <em>„Ich bin mit dir, ich behüte dich auf allen Wegen und bringe dich zurück."</em></p>
+      </div>
+    </div>
+
+    <div class="vers-karte">
+      <div class="vers-nr">V. 16–17</div>
+      <div>
+        <h3>Das Erwachen: „Ich wusste es nicht"</h3>
+        <p>Jakob erwacht – aus Schlaf, <em>Verwandlung</em> und <em>Belehrung</em> zugleich. „Gott ist an diesem Ort, und ich wusste es nicht" heißt für Lapide: Ich habe in der Nacht mein <em>Ego</em> losgelassen und Gott Raum gegeben. Der unwirtliche Ort wird zum <em>Bet-El</em>, dem „Haus Gottes", und zum „Tor des Himmels".</p>
+      </div>
+    </div>
+
+    <div class="vers-karte">
+      <div class="vers-nr">V. 18–19</div>
+      <div>
+        <h3>Der Stein wird zum Denkmal</h3>
+        <p>Am Morgen wird Jakob aktiv: Aus mehreren Steinen (nach der Tradition zwölf – wie die zwölf Stämme) formt er <em>einen</em> Stein, ein Zeichen der neuen Einheit, richtet ihn als Mazzewa auf und salbt ihn mit Öl. Der Ort hieß früher <em>Lus</em> („Mandelbaum" – erst bitter, dann süß); nun heißt er <em>Bet-El</em>.</p>
+      </div>
+    </div>
+
+    <div class="vers-karte">
+      <div class="vers-nr">V. 20–22</div>
+      <div>
+        <h3>Das Gelübde – Zweifel an sich, nicht an Gott</h3>
+        <p>Jakob gelobt: Wenn Gott mit ihm ist, ihn behütet, ihm das Nötigste gibt und ihn heil zurückbringt, soll dieser Stein zum Haus Gottes werden (Vorausbild des Tempels), und er will alles <em>verzehnten</em>. Der Zweifel gilt nicht Gott, sondern der eigenen Würdigkeit angesichts der kommenden Prüfungen. Am Ende steht das <em>Geben</em>, nicht das Nehmen.</p>
+      </div>
+    </div>
+
+    <!-- Hebräische Schlüsselwörter -->
+    <h2 class="abschnitt-titel">Hebräische Schlüsselwörter</h2>
+    <div class="glossar">
+      <div class="wort">
+        <h4>Jizchak</h4>
+        <div class="lesart">der lachen wird</div>
+        <p>Der Vater, selbst „Kind des Lachens", weiß: Gott steht über der Biologie und lacht am Ende der Geschichte.</p>
+      </div>
+      <div class="wort">
+        <h4>Jakob</h4>
+        <div class="lesart">der Fersenhalter</div>
+        <p>Der Zurückweichende, der die Ferse festhält – er muss die „Ferse" loslassen und zum Kämpfer werden.</p>
+      </div>
+      <div class="wort">
+        <h4>Laban</h4>
+        <div class="lesart">der Weiße</div>
+        <p>Ein „Fassadenmensch" mit weißer Weste, innerlich aber betrügerisch – an ihm soll Jakob die Tiefe erlernen.</p>
+      </div>
+      <div class="wort">
+        <h4>Makom</h4>
+        <div class="lesart">der Ort</div>
+        <p>Synonym für Gott. Von <em>kum</em> („aufstehen"): Gott gibt der Welt ihre Aufrichtungskraft.</p>
+      </div>
+      <div class="wort">
+        <h4>Even</h4>
+        <div class="lesart">Stein</div>
+        <p>Verwandt mit <em>Bina</em> (Weisheit) und dem „Erbauen" – im Stein steckt Weisheit, aus ihm wird gebaut.</p>
+      </div>
+      <div class="wort">
+        <h4>Sulam</h4>
+        <div class="lesart">die Leiter</div>
+        <p>Im Hebräischen männlich – die Verbindung von oben und unten, auf der die Boten Gottes wandern.</p>
+      </div>
+      <div class="wort">
+        <h4>Lechem</h4>
+        <div class="lesart">Brot / das zu Erstreitende</div>
+        <p>Mehr als Nahrung: das, was erkämpft und verinnerlicht werden muss, um zu wachsen.</p>
+      </div>
+      <div class="wort">
+        <h4>Bet-El</h4>
+        <div class="lesart">Haus Gottes</div>
+        <p>Der frühere Ort „Lus" (bittere Mandel) wird zum Ort der Gottesbegegnung – Bitterkeit wird süß.</p>
+      </div>
+    </div>
+
+    <!-- Zentrale Botschaften -->
+    <h2 class="abschnitt-titel">Zentrale Botschaften</h2>
+    <div class="themen">
+      <div class="thema">
+        <div class="nummer">1</div>
+        <h3>Exil und Heimat</h3>
+        <p>Man muss die Geborgenheit verlassen, um in der Fremde zu reifen und bereichert – innerlich wie äußerlich – heimzukehren.</p>
+      </div>
+      <div class="thema">
+        <div class="nummer">2</div>
+        <h3>Das Ego loslassen</h3>
+        <p>Im Schlaf, im Traum, in der Nacht weicht das Ich zurück – erst dann bekommt Gott Raum, den Menschen zu verwandeln.</p>
+      </div>
+      <div class="thema">
+        <div class="nummer">3</div>
+        <h3>Gott ist überall</h3>
+        <p>Gerade am unwirtlichsten Ort – zwischen „Schlangen und Skorpionen" – wird das Tor zum Himmel gefunden.</p>
+      </div>
+      <div class="thema">
+        <div class="nummer">4</div>
+        <h3>Selbst zur Leiter werden</h3>
+        <p>Fest auf dem Boden stehen und zugleich mit dem Herzen den Himmel berühren – Bindeglied für die Boten Gottes sein.</p>
+      </div>
+      <div class="thema">
+        <div class="nummer">5</div>
+        <h3>Vom Fersenhalter zum Israel</h3>
+        <p>Aus dem zurückweichenden Jakob wird der Gottesstreiter Israel – die entscheidende Verwandlung durch die Prüfung.</p>
+      </div>
+      <div class="thema">
+        <div class="nummer">6</div>
+        <h3>Geben statt Nehmen</h3>
+        <p>Jakob denkt nicht an Reichtum, sondern an Bescheidenheit und Verzehntung – er betont das Geben.</p>
+      </div>
+    </div>
+
+    <!-- Reflexion -->
+    <h2 class="abschnitt-titel">Fragen zur eigenen Prüfung</h2>
+    <ul class="reflexion">
+      <li>Bin ich bereit, selbst eine „Leiter" zu werden, auf der sich Gott mir kundtut?</li>
+      <li>Bin ich bereit, Gottes Wort auch in der Fremde und im Widrigen zu hören?</li>
+      <li>Bin ich bereit, aus dem zurückweichenden „Fersenhalter" ein Mensch zu werden, der nach vorne prescht – ein Kämpfer Gottes?</li>
+      <li>Kann ich mein Ego loslassen, damit Gott mich verwandelt?</li>
+    </ul>
+
+    <!-- Schluss -->
+    <p class="zitat">„Träume sind keine Schäume – Träume eröffnen Räume."</p>
+    <p class="zitat-quelle">Yuval Lapide</p>
+
+    <div class="fuss">
+      Zusammenfassung erstellt auf Basis des Original-Transkripts · Video: „Das harte Ende, das zum strahlenden Neubeginn wird – Teil 10" ·
+      <a href="https://youtu.be/SrHsSKERzFo">youtu.be/SrHsSKERzFo</a>
+    </div>
+
+  </div>
+</body>
+</html>
